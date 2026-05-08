@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Vehículos — Transporte Estudiantil MINERD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <style>
+        :root { --azul:#003876; --rojo:#CE1126; --oro:#F5A623; --gris:#F4F6F9; --texto:#333F4F; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'Open Sans',sans-serif; color:var(--texto); background:var(--gris); }
+        .barra-gov { background:var(--azul); color:#fff; font-size:11px; padding:5px 20px; display:flex; align-items:center; gap:10px; }
+        header { background:var(--azul); padding:16px 40px; display:flex; align-items:center; justify-content:space-between; border-bottom:4px solid var(--rojo); }
+        .header-logo { display:flex; align-items:center; gap:14px; }
+        .header-logo h1 { color:#fff; font-size:18px; font-weight:700; }
+        .header-logo span { color:var(--oro); font-size:11px; text-transform:uppercase; letter-spacing:.1em; }
+        nav a { color:rgba(255,255,255,.8); text-decoration:none; padding:8px 16px; border-radius:5px; font-size:13px; font-weight:500; margin-left:6px; transition:all .2s; }
+        nav a:hover { background:rgba(255,255,255,.1); color:#fff; }
+        .page-title { background:var(--azul); color:#fff; padding:30px 40px; }
+        .page-title h2 { font-size:24px; font-weight:700; }
+        .page-title p  { font-size:13px; color:rgba(255,255,255,.7); margin-top:4px; }
+        .contenido { padding:40px; max-width:1100px; margin:0 auto; }
+        .vehiculos-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+        .vehiculo-card {
+            background:#fff; border-radius:10px; border:1px solid #D0D9E8;
+            overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.05);
+            transition:transform .2s, box-shadow .2s;
+        }
+        .vehiculo-card:hover { transform:translateY(-4px); box-shadow:0 8px 24px rgba(0,56,118,.12); }
+        .vehiculo-card-header { background:var(--azul); padding:16px 20px; text-align:center; }
+        .vehiculo-card-header .bus-icon { font-size:40px; margin-bottom:8px; }
+        .vehiculo-card-header h3 { color:#fff; font-size:16px; font-weight:700; }
+        .vehiculo-card-header p  { color:rgba(255,255,255,.7); font-size:12px; }
+        .vehiculo-card-body { padding:18px 20px; }
+        .veh-info { display:flex; flex-direction:column; gap:10px; }
+        .veh-fila { display:flex; align-items:center; gap:10px; font-size:13px; border-bottom:1px solid #EEF2F8; padding-bottom:8px; }
+        .veh-fila:last-child { border-bottom:none; padding-bottom:0; }
+        .veh-fila .etiqueta { color:#888; width:90px; flex-shrink:0; font-size:12px; }
+        .veh-fila .valor { color:var(--texto); font-weight:500; }
+        .badge-activo { background:#E8F5E9; color:#2E7D32; padding:3px 10px; border-radius:4px; font-size:11px; font-weight:700; }
+        .badge-mant   { background:#FFF8E1; color:#F57F17; padding:3px 10px; border-radius:4px; font-size:11px; font-weight:700; }
+        .badge-inact  { background:#FBE8EB; color:#CE1126; padding:3px 10px; border-radius:4px; font-size:11px; font-weight:700; }
+        .vacio { text-align:center; padding:60px; color:#aaa; font-size:15px; }
+        footer { background:var(--azul); color:rgba(255,255,255,.6); text-align:center; padding:20px; border-top:4px solid var(--rojo); font-size:12px; margin-top:40px; }
+        footer strong { color:#fff; }
+    </style>
+</head>
+<body>
+
+<div class="barra-gov">🇩🇴 República Dominicana — Gobierno Dominicano &nbsp;|&nbsp; ministeriodeeducacion.gob.do</div>
+
+<header>
+    <div class="header-logo">
+        <span style="font-size:30px;">🚌</span>
+        <div>
+            <span>MINERD</span>
+            <h1>Sistema de Transporte Estudiantil</h1>
+        </div>
+    </div>
+    <nav>
+        <a th:href="@{/publico/inicio}">🏠 Inicio</a>
+        <a th:href="@{/publico/rutas}">🗺️ Rutas</a>
+        <a th:href="@{/publico/vehiculos}">🚌 Vehículos</a>
+        <a th:href="@{/publico/registro}" style="background:var(--rojo);color:#fff;">👤 Registrarse</a>
+    </nav>
+</header>
+
+<div class="page-title">
+    <h2>🚌 Vehículos en Servicio</h2>
+    <p>Información de la flota de autobuses del transporte escolar público</p>
+</div>
+
+<div class="contenido">
+    <div class="vehiculos-grid">
+        <div th:each="v : ${vehiculos}" class="vehiculo-card">
+            <div class="vehiculo-card-header">
+                <div class="bus-icon">🚌</div>
+                <h3 th:text="${v.marca + ' ' + v.modelo}">Toyota Coaster</h3>
+                <p th:text="'Placa: ' + ${v.placa}">Placa</p>
+            </div>
+            <div class="vehiculo-card-body">
+                <div class="veh-info">
+                    <div class="veh-fila">
+                        <span class="etiqueta">📅 Año</span>
+                        <span class="valor" th:text="${v.anio}"></span>
+                    </div>
+                    <div class="veh-fila">
+                        <span class="etiqueta">👥 Capacidad</span>
+                        <span class="valor" th:text="${v.capacidad} + ' pasajeros'"></span>
+                    </div>
+                    <div class="veh-fila">
+                        <span class="etiqueta">👨 Conductor</span>
+                        <span class="valor" th:text="${v.conductor}"></span>
+                    </div>
+                    <div class="veh-fila">
+                        <span class="etiqueta">🗺️ Ruta</span>
+                        <span class="valor" th:text="${v.ruta != null} ? ${v.ruta.nombre} : 'Sin ruta'"></span>
+                    </div>
+                    <div class="veh-fila">
+                        <span class="etiqueta">Estado</span>
+                        <span th:if="${v.estado == 'Activo'}"    class="badge-activo">Activo</span>
+                        <span th:if="${v.estado == 'Mantenimiento'}" class="badge-mant">Mantenimiento</span>
+                        <span th:if="${v.estado == 'Inactivo'}"  class="badge-inact">Inactivo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div th:if="${#lists.isEmpty(vehiculos)}" class="vacio">
+            No hay vehículos disponibles en este momento.
+        </div>
+    </div>
+</div>
+
+<footer>
+    <strong>Ministerio de Educación de la República Dominicana (MINERD)</strong><br>
+    Sistema de Transporte Estudiantil v1.0
+</footer>
+
+</body>
+</html>

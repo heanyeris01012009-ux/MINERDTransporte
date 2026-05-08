@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Vehículos', ~{::contenido})}">
+<body>
+<th:block th:fragment="contenido">
+
+    <div class="page-header">
+        <div>
+            <h2>🚌 Gestión de Vehículos</h2>
+            <p>Inventario y control de la flota de autobuses escolares</p>
+        </div>
+        <a th:href="@{/vehiculos/nuevo}" class="btn btn-primary">+ Nuevo Vehículo</a>
+    </div>
+
+    <div th:if="${msgExito}" class="alert alert-exito">
+        ✅ <span th:text="${msgExito}"></span>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><h3>🚌 Flota de Vehículos</h3></div>
+        <div class="card-body">
+            <div class="tabla-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th><th>Placa</th><th>Marca / Modelo</th><th>Año</th>
+                            <th>Capacidad</th><th>Conductor</th><th>Ruta</th><th>Estado</th><th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="v, stat : ${vehiculos}">
+                            <td th:text="${stat.count}"></td>
+                            <td><strong th:text="${v.placa}"></strong></td>
+                            <td th:text="${v.marca + ' ' + v.modelo}"></td>
+                            <td th:text="${v.anio}"></td>
+                            <td style="text-align:center;" th:text="${v.capacidad}"></td>
+                            <td th:text="${v.conductor}"></td>
+                            <td>
+                                <!-- CORRECCIÓN: faltaba el cierre > del span -->
+                                <span class="badge badge-azul"
+                                      th:text="${v.ruta != null ? v.ruta.nombre : 'Sin ruta'}"></span>
+                            </td>
+                            <td>
+                                <span class="badge"
+                                      th:classappend="${v.estado == 'Activo'} ? 'badge-verde' : (${v.estado == 'Mantenimiento'} ? 'badge-amarillo' : 'badge-rojo')"
+                                      th:text="${v.estado}"></span>
+                            </td>
+                            <td style="display:flex; gap:6px;">
+                                <a th:href="@{/vehiculos/editar/{id}(id=${v.id})}" class="btn btn-edit">✏️ Editar</a>
+                                <a th:href="@{/vehiculos/eliminar/{id}(id=${v.id})}"
+                                   class="btn btn-danger"
+                                   onclick="return confirm('¿Eliminar este vehículo?')">🗑️</a>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(vehiculos)}">
+                            <td colspan="9" style="text-align:center;color:#aaa;padding:30px;">
+                                No hay vehículos registrados.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</th:block>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Dashboard', ~{::contenido})}">
+<body>
+<th:block th:fragment="contenido">
+
+    <div class="page-header">
+        <div>
+            <h2>📊 Dashboard General</h2>
+            <p>Resumen del sistema de transporte estudiantil</p>
+        </div>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat">
+            <span class="stat-ico">🎒</span>
+            <div class="stat-info">
+                <p>Estudiantes Activos</p>
+                <h3 th:text="${totalEstudiantes}">0</h3>
+            </div>
+        </div>
+        <div class="stat verde">
+            <span class="stat-ico">🗺️</span>
+            <div class="stat-info">
+                <p>Rutas Activas</p>
+                <h3 th:text="${totalRutas}">0</h3>
+            </div>
+        </div>
+        <div class="stat oro">
+            <span class="stat-ico">🚌</span>
+            <div class="stat-info">
+                <p>Vehículos Activos</p>
+                <h3 th:text="${totalVehiculos}">0</h3>
+            </div>
+        </div>
+        <div class="stat rojo">
+            <span class="stat-ico">📋</span>
+            <div class="stat-info">
+                <p>Total Registros</p>
+                <h3 th:text="${totalRegistros}">0</h3>
+            </div>
+        </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+
+        <div class="card">
+            <div class="card-header">
+                <h3>🗺️ Rutas Registradas</h3>
+                <a th:href="@{/rutas/nueva}" class="btn btn-outline"
+                   style="color:#fff;border-color:rgba(255,255,255,.5);font-size:12px;padding:5px 12px;">+ Nueva</a>
+            </div>
+            <div class="card-body" style="padding:0;">
+                <table>
+                    <thead>
+                        <tr><th>Código</th><th>Nombre</th><th>Paradas</th><th>Estado</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="r : ${rutas}">
+                            <td><strong th:text="${r.codigo}"></strong></td>
+                            <td th:text="${r.nombre}"></td>
+                            <td style="text-align:center;" th:text="${r.numParadas}"></td>
+                            <td>
+                                <span th:classappend="${r.estado == 'Activa'} ? 'badge-verde' : 'badge-rojo'"
+                                      class="badge" th:text="${r.estado}"></span>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(rutas)}">
+                            <td colspan="4" style="text-align:center;color:#aaa;padding:20px;">
+                                No hay rutas registradas
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>🎒 Últimos Estudiantes</h3>
+                <a th:href="@{/estudiantes/nuevo}" class="btn btn-outline"
+                   style="color:#fff;border-color:rgba(255,255,255,.5);font-size:12px;padding:5px 12px;">+ Nuevo</a>
+            </div>
+            <div class="card-body" style="padding:0;">
+                <table>
+                    <thead>
+                        <tr><th>Nombre</th><th>Nivel</th><th>Estado</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="e : ${ultimosEstudiantes}">
+                            <td>
+                                <strong th:text="${e.nombre}"></strong><br>
+                                <span style="font-size:11px;color:#888;"
+                                      th:text="${e.centroEducativo}"></span>
+                            </td>
+                            <td th:text="${e.nivel}"></td>
+                            <td>
+                                <span th:classappend="${e.estado == 'Activo'} ? 'badge-verde' : 'badge-rojo'"
+                                      class="badge" th:text="${e.estado}"></span>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(ultimosEstudiantes)}">
+                            <td colspan="3" style="text-align:center;color:#aaa;padding:20px;">
+                                No hay estudiantes registrados
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</th:block>
+</body>
+</html>

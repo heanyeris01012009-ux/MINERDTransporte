@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Rutas', ~{::contenido})}">
+<body>
+<th:block th:fragment="contenido">
+
+    <div class="page-header">
+        <div>
+            <h2>🗺️ Gestión de Rutas</h2>
+            <p>Administración de rutas del transporte escolar público</p>
+        </div>
+        <a th:href="@{/rutas/nueva}" class="btn btn-primary">+ Nueva Ruta</a>
+    </div>
+
+    <div th:if="${msgExito}" class="alert alert-exito">
+        ✅ <span th:text="${msgExito}"></span>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><h3>🗺️ Lista de Rutas</h3></div>
+        <div class="card-body">
+            <div class="tabla-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th><th>Código</th><th>Nombre</th><th>Origen</th>
+                            <th>Destino</th><th>Paradas</th><th>Horario</th><th>Estado</th><th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="r, stat : ${rutas}">
+                            <td th:text="${stat.count}"></td>
+                            <td><strong th:text="${r.codigo}"></strong></td>
+                            <td th:text="${r.nombre}"></td>
+                            <td th:text="${r.origen}"></td>
+                            <td th:text="${r.destino}"></td>
+                            <td style="text-align:center;" th:text="${r.numParadas}"></td>
+                            <td th:text="${r.horarioSalida}"></td>
+                            <td>
+                                <span class="badge"
+                                      th:classappend="${r.estado == 'Activa'} ? 'badge-verde' : 'badge-rojo'"
+                                      th:text="${r.estado}"></span>
+                            </td>
+                            <td style="display:flex; gap:6px;">
+                                <a th:href="@{/rutas/editar/{id}(id=${r.id})}" class="btn btn-edit">✏️ Editar</a>
+                                <a th:href="@{/rutas/eliminar/{id}(id=${r.id})}"
+                                   class="btn btn-danger"
+                                   onclick="return confirm('¿Eliminar esta ruta?')">🗑️</a>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(rutas)}">
+                            <td colspan="9" style="text-align:center;color:#aaa;padding:30px;">
+                                No hay rutas registradas.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</th:block>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Rutas', ~{::contenido})}">
+<body>
+<th:block th:fragment="contenido">
+
+    <div class="page-header">
+        <div>
+            <h2 th:text="${accion == 'Nueva'} ? '➕ Nueva Ruta' : '✏️ Editar Ruta'">Ruta</h2>
+            <p>Complete todos los campos requeridos</p>
+        </div>
+        <a th:href="@{/rutas}" class="btn btn-outline">← Volver</a>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><h3>📝 Datos de la Ruta</h3></div>
+        <div class="card-body">
+            <form th:action="@{/rutas/guardar}" th:object="${ruta}" method="post">
+                <input type="hidden" th:field="*{id}"/>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Código *</label>
+                        <input type="text" th:field="*{codigo}" placeholder="Ej. RUT-001"/>
+                        <span class="error-msg" th:if="${#fields.hasErrors('codigo')}" th:errors="*{codigo}"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre de la Ruta *</label>
+                        <input type="text" th:field="*{nombre}" placeholder="Ej. Ruta Norte Santo Domingo"/>
+                        <span class="error-msg" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Origen *</label>
+                        <input type="text" th:field="*{origen}" placeholder="Ej. Los Alcarrizos"/>
+                        <span class="error-msg" th:if="${#fields.hasErrors('origen')}" th:errors="*{origen}"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Destino *</label>
+                        <input type="text" th:field="*{destino}" placeholder="Ej. Escuela Juan Pablo Duarte"/>
+                        <span class="error-msg" th:if="${#fields.hasErrors('destino')}" th:errors="*{destino}"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Número de Paradas *</label>
+                        <input type="number" th:field="*{numParadas}" placeholder="6" min="1" max="50"/>
+                        <span class="error-msg" th:if="${#fields.hasErrors('numParadas')}" th:errors="*{numParadas}"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Horario de Salida</label>
+                        <input type="time" th:field="*{horarioSalida}"/>
+                    </div>
+                    <div class="form-group form-full">
+                        <label>Detalle de Paradas</label>
+                        <input type="text" th:field="*{detalleParadas}" 
+                         placeholder="Ej. Los Alcarrizos, Av. Luperón, Villa Consuelo, Escuela"/>
+                        <small style="color:#888;font-size:11px;">Escribe las paradas separadas por coma</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Estado</label>
+                        <select th:field="*{estado}">
+                            <option value="Activa">Activa</option>
+                            <option value="Inactiva">Inactiva</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-acciones">
+                    <button type="submit" class="btn btn-primary">💾 Guardar</button>
+                    <a th:href="@{/rutas}" class="btn btn-outline">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</th:block>
+</body>
+</html>

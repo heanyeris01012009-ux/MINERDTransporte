@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Estudiantes', ~{::contenido})}">
+<body>
+<th:block th:fragment="contenido">
+<div class="card">
+<div class="card-header"><h3>Datos del Estudiante</h3></div>
+<div class="card-body">
+
+<form th:action="@{/estudiantes/guardar}" 
+      th:object="${estudiante}" 
+      method="post">
+
+<input type="hidden" th:field="*{id}"/>
+
+<div class="form-group">
+    <label>Nombre <span style="color:red">*</span></label>
+    <input type="text" th:field="*{nombre}" required placeholder="Ej: Juan Pérez"/>
+    <small th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"
+           style="color:#e74c3c; font-size:12px;">Error</small>
+</div>
+
+<div class="form-group">
+    <label>Cédula <span style="color:red">*</span></label>
+    <input type="text" 
+           th:field="*{cedula}" 
+           required 
+           placeholder="Ej: 001-0020030-1"
+           maxlength="13"
+           id="cedulaInput"/>
+    <small style="color:#888; font-size:12px;">Formato: 001-0000000-0</small>
+    <small th:if="${#fields.hasErrors('cedula')}" th:errors="*{cedula}"
+           style="color:#e74c3c; font-size:12px; display:block;">Error</small>
+    <small th:if="${error != null and #strings.contains(error, 'cedula')}"
+           style="color:#e74c3c; font-size:12px; display:block;">⚠️ Esta cédula ya está registrada.</small>
+</div>
+
+<div class="form-group">
+    <label>Centro Educativo <span style="color:red">*</span></label>
+    <input type="text" th:field="*{centroEducativo}" required placeholder="Ej: Escuela Primaria Nacional"/>
+    <small th:if="${#fields.hasErrors('centroEducativo')}" th:errors="*{centroEducativo}"
+           style="color:#e74c3c; font-size:12px;">Error</small>
+</div>
+
+<div class="form-group">
+    <label>Nivel <span style="color:red">*</span></label>
+    <select th:field="*{nivel}" required>
+        <option value="">-- Seleccione un nivel --</option>
+        <option value="Inicial">Inicial</option>
+        <option value="Primario">Primario</option>
+        <option value="Secundario">Secundario</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Ruta</label>
+    <select name="rutaId">
+        <option value="">-- Sin ruta asignada --</option>
+        <option th:each="r : ${rutas}"
+                th:value="${r.id}"
+                th:text="${r.nombre}"
+                th:selected="${estudiante.ruta != null and estudiante.ruta.id == r.id}">
+        </option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Estado <span style="color:red">*</span></label>
+    <select th:field="*{estado}" required>
+        <option value="Activo">Activo</option>
+        <option value="Inactivo">Inactivo</option>
+    </select>
+</div>
+
+<div th:if="${error}" style="background:#fff3cd; border:1px solid #ffc107; border-radius:6px; padding:10px 14px; margin:12px 0; color:#856404; font-size:14px;">
+    ⚠️ <span th:text="${error}"></span>
+</div>
+
+<button type="submit" style="
+    background: linear-gradient(135deg, #1a73e8, #0d47a1);
+    color: white;
+    border: none;
+    padding: 10px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 8px rgba(26,115,232,0.4);
+"
+onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 14px rgba(26,115,232,0.5)'"
+onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 3px 8px rgba(26,115,232,0.4)'">
+    💾 Guardar Estudiante
+</button>
+
+</form>
+</div>
+</div>
+
+<script>
+const cedulaInput = document.getElementById('cedulaInput');
+cedulaInput.addEventListener('input', function () {
+    // Solo números
+    let val = this.value.replace(/\D/g, '');
+    // Limitar a 11 dígitos
+    if (val.length > 11) val = val.substring(0, 11);
+    // Formato 001-0000000-0
+    if (val.length <= 3) {
+        this.value = val;
+    } else if (val.length <= 10) {
+        this.value = val.substring(0, 3) + '-' + val.substring(3);
+    } else {
+        this.value = val.substring(0, 3) + '-' + val.substring(3, 10) + '-' + val.substring(10);
+    }
+});
+
+cedulaInput.addEventListener('keypress', function (e) {
+    if (!/[0-9]/.test(e.key)) e.preventDefault();
+});
+</script>
+
+</th:block>
+</body>
+</html>

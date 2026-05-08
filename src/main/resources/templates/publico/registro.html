@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Registro — Transporte Estudiantil MINERD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <style>
+        :root { --azul:#003876; --rojo:#CE1126; --oro:#F5A623; --gris:#F4F6F9; --texto:#333F4F; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'Open Sans',sans-serif; color:var(--texto); background:var(--gris); }
+        .barra-gov { background:var(--azul); color:#fff; font-size:11px; padding:5px 20px; display:flex; align-items:center; gap:10px; }
+        header { background:var(--azul); padding:16px 40px; display:flex; align-items:center; justify-content:space-between; border-bottom:4px solid var(--rojo); }
+        .header-logo { display:flex; align-items:center; gap:14px; }
+        .header-logo h1 { color:#fff; font-size:18px; font-weight:700; }
+        .header-logo span { color:var(--oro); font-size:11px; text-transform:uppercase; letter-spacing:.1em; }
+        nav a { color:rgba(255,255,255,.8); text-decoration:none; padding:8px 16px; border-radius:5px; font-size:13px; font-weight:500; margin-left:6px; transition:all .2s; }
+        nav a:hover { background:rgba(255,255,255,.1); color:#fff; }
+        .contenido { padding:60px 20px; display:flex; justify-content:center; }
+        .registro-card {
+            background:#fff; border-radius:12px; border:1px solid #D0D9E8;
+            box-shadow:0 4px 20px rgba(0,0,0,.08); width:100%; max-width:500px;
+            overflow:hidden;
+        }
+        .registro-header { background:var(--azul); padding:28px; text-align:center; border-bottom:4px solid var(--rojo); }
+        .registro-header h2 { color:#fff; font-size:20px; font-weight:700; }
+        .registro-header p  { color:rgba(255,255,255,.7); font-size:13px; margin-top:6px; }
+        .registro-body { padding:30px; }
+        .form-group { display:flex; flex-direction:column; gap:6px; margin-bottom:18px; }
+        .form-group label { font-size:12px; font-weight:700; color:var(--azul); text-transform:uppercase; letter-spacing:.06em; }
+        .form-group input, .form-group select {
+            padding:10px 14px; border:1.5px solid #D0D9E8; border-radius:6px;
+            font-size:14px; font-family:'Open Sans',sans-serif; outline:none;
+            transition:border .15s, box-shadow .15s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color:var(--azul); box-shadow:0 0 0 3px rgba(0,56,118,.1);
+        }
+        .btn-registro {
+            width:100%; background:var(--rojo); color:#fff;
+            border:none; padding:13px; border-radius:6px;
+            font-size:15px; font-weight:700; cursor:pointer;
+            font-family:'Open Sans',sans-serif; transition:all .2s;
+            margin-top:8px;
+        }
+        .btn-registro:hover { filter:brightness(1.1); transform:translateY(-1px); }
+        .alert-exito { background:#E8F5E9; color:#1B5E20; border:1px solid #A5D6A7; padding:12px 16px; border-radius:6px; margin-bottom:18px; font-size:13px; }
+        footer { background:var(--azul); color:rgba(255,255,255,.6); text-align:center; padding:20px; border-top:4px solid var(--rojo); font-size:12px; margin-top:40px; }
+        footer strong { color:#fff; }
+    </style>
+</head>
+<body>
+
+<div class="barra-gov">🇩🇴 República Dominicana — Gobierno Dominicano &nbsp;|&nbsp; ministeriodeeducacion.gob.do</div>
+
+<header>
+    <div class="header-logo">
+        <span style="font-size:30px;">🚌</span>
+        <div>
+            <span>MINERD</span>
+            <h1>Sistema de Transporte Estudiantil</h1>
+        </div>
+    </div>
+    <nav>
+        <a th:href="@{/publico/inicio}">🏠 Inicio</a>
+        <a th:href="@{/publico/rutas}">🗺️ Rutas</a>
+        <a th:href="@{/publico/vehiculos}">🚌 Vehículos</a>
+    </nav>
+</header>
+
+<div class="contenido">
+    <div class="registro-card">
+        <div class="registro-header">
+            <h2>👤 Registro de Padre/Tutor</h2>
+            <p>Regístrate para mantenerte informado sobre el transporte de tu hijo</p>
+        </div>
+        <div class="registro-body">
+
+            <div th:if="${msgExito}" class="alert-exito">
+                ✅ <span th:text="${msgExito}"></span>
+            </div>
+
+            <form th:action="@{/publico/registro}" method="post">
+                <div class="form-group">
+                    <label>Nombre Completo *</label>
+                    <input type="text" name="nombre" placeholder="Ej. Juan Pérez" required/>
+                </div>
+                <div class="form-group">
+                    <label>Cédula *</label>
+                    <input type="text" name="cedula" placeholder="000-0000000-0" required/>
+                </div>
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel" name="telefono" placeholder="809-000-0000"/>
+                </div>
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" name="email" placeholder="correo@ejemplo.com"/>
+                </div>
+                <div class="form-group">
+                    <label>Ruta de su hijo *</label>
+                    <select name="rutaId" required>
+                        <option value="">— Seleccionar ruta —</option>
+                        <option th:each="r : ${rutas}"
+                                th:value="${r.id}"
+                                th:text="${r.nombre}"></option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-registro">✅ Registrarme</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <strong>Ministerio de Educación de la República Dominicana (MINERD)</strong><br>
+    Sistema de Transporte Estudiantil v1.0
+</footer>
+
+</body>
+</html>
